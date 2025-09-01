@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conceptos Previos - Programación Web</title>
+    
+    <!-- Fuentes -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --text-color: #2d3748;
+            --text-light: #718096;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --shadow-light: 0 4px 25px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --shadow-heavy: 0 15px 60px rgba(0, 0, 0, 0.15);
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+            }
+        }
+
+        /* Encabezado */
+        header {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23a)"/></svg>') center/cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .header-content h1 {
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .header-content h2 {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            transform: translateY(-100%);
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+
+        .nav-logo {
+            font-family: "Poppins", sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Secciones */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-number {
+            display: inline-flex;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+
+        .section h2 {
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        /* Cards */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .content-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(102, 126, 234, 0.1) 0%, rgba(240, 147, 251, 0.1) 100%);
+            padding: 0.2em 0.5em;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Imagen */
+        .image-container {
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--border-radius);
+        }
+
+        .content-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+        }
+
+        .content-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Navegación entre secciones */
+        .section-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4rem;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: var(--shadow-light);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        /* Botón flotante */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            transform: scale(0);
+            box-shadow: var(--shadow-medium);
+            z-index: 1000;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .back-to-top:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--text-color) 0%, #1a202c 100%);
+            color: white;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-info {
+            margin-bottom: 2rem;
+        }
+
+        .footer-info h3 {
+            font-family: "Poppins", sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .section {
+                padding: 4rem 1rem;
+            }
+
+            .content-card {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+
+            .section-nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Conceptos Web</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#cliente-servidor">Cliente/Servidor</a></li>
+                <li><a href="#diseno-usuario">Diseño Usuario</a></li>
+                <li><a href="#investigacion">Investigación</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Encabezado -->
+    <header id="inicio">
+        <div class="header-bg"></div>
+        <div class="header-content">
+            <h1>CONCEPTOS PREVIOS</h1>
+            <h2>Por: Sebastian Montoya Rodriguez</h2>
+        </div>
+    </header>
+
+    <!-- Sección 1: Cliente/Servidor -->
+    <section class="section" id="cliente-servidor">
+        <div class="section-header">
+            <div class="section-number">01</div>
+            <h2>Arquitectura Cliente/Servidor en la Web</h2>
+        </div>
+        
+        <div class="content-card">
+            <div class="card-icon">
+                <i class="fas fa-network-wired"></i>
+            </div>
+            
+            <p>
+                La <span class="highlight">arquitectura Cliente/Servidor</span> es el motor que sostiene internet. Cada vez que entras a una página, tu dispositivo envía una petición y un servidor responde en segundos con lo que pediste. Es como ordenar en un restaurante: tú pides, el servidor prepara y entrega.
+            </p>
+            
+            <p>
+                En redes sociales ocurre lo mismo: tu teléfono dice <em>"muéstrame lo nuevo"</em> y, en milisegundos, servidores procesan datos, validan quién eres y te muestran solo lo que corresponde. Lo sorprendente es que esto pasa al mismo tiempo con millones de usuarios en todo el mundo.
+            </p>
+            
+            <div class="image-container">
+                <img src="img/cliente-servidor.png" alt="Modelo Cliente Servidor" class="content-image">
+            </div>
+            
+            <p>
+                Imagina un concierto en el que miles compran entradas a la vez. Los servidores son como decenas de taquilleros trabajando en paralelo para que nadie tenga que esperar demasiado. Esa <span class="highlight">capacidad de respuesta</span> es la clave para que los servicios sean rápidos y estables.
+            </p>
+
+            <p>
+                En desarrollo web, entender este modelo ayuda a diseñar aplicaciones más eficientes: cuidar qué información enviamos, evitar sobrecargas y pensar cada interacción para que todo fluya sin tropiezos.
+            </p>
+        </div>
+        
+        <div class="section-nav">
+            <div></div>
+            <a href="#diseno-usuario" class="nav-btn">
+                Siguiente <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección 2: Diseño Usuario -->
+    <section class="section" id="diseno-usuario">
+        <div class="section-header">
+            <div class="section-number">02</div>
+            <h2>Diseño Centrado en el Usuario</h2>
+        </div>
+        
+        <div class="content-card">
+            <div class="card-icon">
+                <i class="fas fa-user-friends"></i>
+            </div>
+            
+            <p>
+                El <span class="highlight">diseño centrado en el usuario</span> es como ser un buen anfitrión en tu propia casa. Cuando invitas a alguien, no solo te preocupas por que la casa se vea bonita, sino por que esa persona se sienta cómoda, encuentre fácilmente lo que busca, y tenga una experiencia agradable desde el momento en que toca la puerta hasta que se va. En el mundo digital, esto significa crear interfaces que realmente piensen en las necesidades, frustraciones y expectativas de quienes van a usar nuestra aplicación.
+            </p>
+            
+            <p>
+                He visto muchas aplicaciones que técnicamente funcionan perfectamente, pero que nadie quiere usar porque son confusas o frustrantes. Es como tener un carro súper potente pero con los controles en lugares raros: puede que funcione, pero la experiencia es terrible. Una buena interfaz debe ser como una conversación natural entre la persona y la tecnología. Cada botón, cada mensaje, cada transición debe sentirse lógica e intuitiva.
+            </p>
+            
+            <div class="image-container">
+                <img src="img/diseno-usuario.png" alt="Diseño centrado en el usuario" class="content-image">
+            </div>
+            
+            <p>
+                Pongamos un ejemplo concreto: imagínate que estás diseñando una plataforma educativa para estudiantes universitarios. No basta con que puedan subir sus tareas y ver sus notas. Tienes que pensar en cosas como: ¿están estresados por los plazos? Entonces necesitas recordatorios amables, no agresivos. ¿algunos estudian desde su teléfono en el bus? Mejor asegúrate de que todo se vea bien en pantallas pequeñas. ¿Hay estudiantes con dificultades visuales? Los colores y el tamaño de letra deben ser accesibles para todos.
+            </p>
+
+            <p>
+                El diseño centrado en el usuario también significa estar dispuesto a <span class="highlight">equivocarse y mejorar</span>. Observar cómo las personas realmente usan lo que hemos creado, escuchar sus quejas y sugerencias, y tener la humildad de cambiar cosas que pensábamos que estaban perfectas. Al final del día, no importa qué tan elegante se vea nuestro diseño si no resuelve los problemas reales de las personas reales que lo van a usar.
+            </p>
+        </div>
+        
+        <div class="section-nav">
+            <a href="#cliente-servidor" class="nav-btn">
+                <i class="fas fa-arrow-left"></i> Anterior
+            </a>
+            <a href="#investigacion" class="nav-btn">
+                Siguiente <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección 3: Investigación -->
+    <section class="section" id="investigacion">
+        <div class="section-header">
+            <div class="section-number">03</div>
+            <h2>La investigación en el territorio</h2>
+        </div>
+        
+        <div class="content-card">
+            <div class="card-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <p>
+                La <span class="highlight">investigación en el territorio</span> es probablemente el paso más importante y el que más se suele pasar por alto cuando desarrollamos proyectos web. Es como la diferencia entre preparar una cena sin saber quiénes van a venir a cenar, versus conocer a tus invitados: sus gustos, alergias, horarios y expectativas. Cuando realmente entiendes el contexto donde tu aplicación va a vivir, tomas decisiones completamente diferentes.
+            </p>
+            
+            <div class="image-container">
+                <img src="img/investigacion.png" alt="Investigación en el territorio" class="content-image">
+            </div>
+            
+            <p>
+                Cada lugar tiene su personalidad digital. En las ciudades grandes, las personas esperan que todo sea súper rápido, seguro y que funcione perfecto en sus teléfonos mientras van en el metro. En pueblos más pequeños, valoran más la simplicidad y que las cosas sean fáciles de entender para todas las edades. En universidades, los estudiantes quieren que todo sea intuitivo porque están pensando en mil cosas a la vez. En empresas, necesitan que sea profesional y eficiente.
+            </p>
+
+            <p>
+                La investigación territorial también significa entender las <span class="highlight">limitaciones técnicas reales</span>. No todos tienen los últimos teléfonos, no todos tienen wifi de fibra óptica, y no todos están familiarizados con las últimas tendencias en interfaces. Cuando diseñas pensando en estas realidades, no estás limitando tu creatividad, estás enfocándola hacia donde realmente puede generar impacto.
+            </p>
+
+            <p>
+                Al final, hacer buena investigación territorial es como ser un buen antropólogo digital: observas, escuchas, preguntas, y más importante aún, te permites sorprenderte por lo que descubres. Muchas veces las mejores soluciones vienen de entender problemas que ni sabías que existían, y las mejores ideas nacen de las conversaciones honestas con las personas que van a usar lo que estás creando.
+            </p>
+        </div>
+        
+        <div class="section-nav">
+            <a href="#diseno-usuario" class="nav-btn">
+                <i class="fas fa-arrow-left"></i> Anterior
+            </a>
+            <a href="#inicio" class="nav-btn">
+                Inicio <i class="fas fa-home"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Botón flotante -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>Etapa 1 - Conceptos previos</h3>
+                <p>DESARROLLO DE APLICACIONES PARA LA WEB</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#cliente-servidor">Cliente/Servidor</a>
+                <a href="#diseno-usuario">Diseño Usuario</a>
+                <a href="#investigacion">Investigación</a>
+            </div>
+            
+            <p>Universidad Nacional Abierta y a Distancia - UNAD</p>
+        </div>
+    </footer>
+
+    <script>
+        // Inicialización cuando el DOM está listo
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeParticles();
+            initializeScrollAnimations();
+            initializeNavigation();
+        });
+
+        // Sistema de partículas animadas
+        function initializeParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 25;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 5 + 2;
+                const startX = Math.random() * window.innerWidth;
+                const animationDuration = Math.random() * 15 + 10;
+                const delay = Math.random() * 20;
+                
+                particle.style.cssText = `
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${startX}px;
+                    animation-duration: ${animationDuration}s;
+                    animation-delay: ${delay}s;
+                `;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Sistema de navegación inteligente
+        function initializeNavigation() {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+
+            window.addEventListener('scroll', function() {
+                const currentScroll = window.pageYOffset;
+
+                // Mostrar/ocultar navbar
+                if (currentScroll > 200) {
+                    navbar.classList.add('visible');
+                } else {
+                    navbar.classList.remove('visible');
+                }
+
+                // Mostrar/ocultar botón de volver arriba
+                if (currentScroll > 400) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            });
+
+            // Navegación suave
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Botón volver arriba
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Animaciones de scroll
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.2,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Observar todas las secciones
+            document.querySelectorAll('.section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+    </script>
+</body>
+</html>
